@@ -31,7 +31,7 @@
             overflow: hidden;
         }
 
-        /* --- ВЫРОВНЕННАЯ ВЕРХНЯЯ ПАНЕЛЬ --- */
+        /* --- ВЕРХНЯЯ ПАНЕЛЬ --- */
         .header {
             background-color: var(--white);
             padding: 15px 30px;
@@ -89,7 +89,7 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
             animation: fadeIn 0.4s ease;
             position: relative;
-            padding-bottom: 90px; /* Место для кнопок навигации */
+            padding-bottom: 90px; 
         }
 
         .page.active {
@@ -251,7 +251,7 @@
         }
         .drop-zone h3 { text-align: center; color: var(--purple); margin-top: 0;}
 
-        /* --- СТИЛИ ДЛЯ СЛАЙДА 3 (КАРТОЧКИ) --- */
+        /* --- СТИЛИ ДЛЯ КАРТОЧЕК ЗВЕЗД --- */
         .stars-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -347,6 +347,19 @@
             accent-color: var(--purple);
         }
 
+        /* Шаблон диалога (Слайд 9) */
+        .template-box {
+            display: none;
+            background: #e8f5e9;
+            border-left: 5px solid var(--success);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .template-box b { color: var(--success); }
+
         /* Мобильная адаптация */
         @media (max-width: 768px) {
             .page { padding: 20px; padding-bottom: 100px; }
@@ -359,7 +372,7 @@
 </head>
 <body>
 
-    <!-- ВЫРОВНЕННАЯ ШАПКА -->
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
     <div class="header">
         <div class="logo">
             <span style="font-size: 30px; color: var(--pink);">●</span> YAKUT STARS: Who are they?
@@ -379,18 +392,133 @@
                 <span class="slide-number">Слайд 1</span>
                 <span class="stage-name">Этап: Мотивация к учебной деятельности</span>
             </div>
-            <h1>Guess the topic!</h1>
-            <p>Посмотрите на фотографию и попробуйте догадаться, о чем мы будем говорить сегодня на уроке?</p>
-            <div class="img-placeholder" style="height: auto; padding: 0; border: none;">
-                <img src="yakut_stars.jpeg" alt="Yakut Stars" style="width: 100%; border-radius: 15px; display: block;">
+            <h1>A mysterious invitation 💌</h1>
+            
+            <div style="background: #FFF0F5; border: 3px dashed var(--pink); padding: 30px 20px 20px 20px; border-radius: 15px; margin: 30px 0 20px 0; position: relative; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--pink); color: white; padding: 5px 20px; border-radius: 20px; font-weight: 900; font-size: 14px; letter-spacing: 1px;">
+                    TOP SECRET
+                </div>
+                <p style="font-size: 1.2rem; color: var(--purple); margin-top: 10px;"><b>Dear students!</b></p>
+                <p style="font-size: 1.1rem; line-height: 1.5;">We are preparing a special event — <b>Yakut Stars Awards</b>!</p>
+                <p style="font-size: 1.1rem; line-height: 1.5;">We need your help. Can you describe our stars? <i>What do they look like? What are they like?</i></p>
+                <p style="font-size: 1.2rem; color: var(--pink); font-weight: bold; margin-bottom: 0;">Are you ready?</p>
             </div>
-            <p><i>Подсказка: Look at their clothes, faces, and smiles!</i></p>
         </div>
 
-        <!-- СЛАЙД 2 -->
+        <!-- СЛАЙД 2 (Актуализация) -->
         <div class="page" id="page2">
             <div class="slide-header">
                 <span class="slide-number">Слайд 2</span>
+                <span class="stage-name">Этап: Актуализация знаний</span>
+            </div>
+            <h1>Do you know them?</h1>
+            <p style="font-size: 1.2rem; font-weight: bold;">What do you think, who are they?</p>
+            
+            <div class="img-placeholder" style="height: auto; padding: 0; border: none;">
+                <img src="yakut_stars.jpeg" alt="Yakut Stars" style="width: 100%; border-radius: 15px; display: block;">
+            </div>
+            
+            <button class="btn btn-purple" onclick="toggleAnswer()" style="margin-bottom: 20px;">Показать информацию о звездах</button>
+            
+            <div class="hidden-text" id="starAnswer" style="display: none; padding: 0; background: transparent; margin-top: 0;">
+                <div class="stars-grid">
+                    <div class="star-card">
+                    <div class="star-photo" style="padding: 0; border: none; overflow: hidden;">
+                       <img src="erkhaan.jpg" alt="Erkhaan" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
+                    </div>
+                        <div class="star-name">Erkhaan</div>
+                        <div class="star-ru-name">Эрхан Попов</div>
+                        <p class="star-desc">A popular Yakut singer and actor. He has got his own business and clothes brand.</p>
+                    </div>
+                    <div class="star-card">
+                    <div class="star-photo" style="padding: 0; border: none; overflow: hidden;">
+                        <img src="aiyyna.jpg" alt="Aiyynka Kozhurova" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
+                    </div>
+                        <div class="star-name">Aiyynka Kozhurova</div>
+                        <div class="star-ru-name">Айыына Кожурова</div>
+                        <p class="star-desc">One of the most popular child bloggers in Yakutia. She is 11 years old.</p>
+                    </div>
+                    <div class="star-card">
+                    <div class="star-photo" style="padding: 0; border: none; overflow: hidden;">
+                      <img src="katya.jpg" alt="Katya Chkrsh" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
+                     </div>
+                        <div class="star-name">Katya CHKRSH</div>
+                        <div class="star-ru-name">Катя Черкашина</div>
+                        <p class="star-desc">A popular Yakut singer and actress. She can write songs.</p>
+                    </div>
+                    <div class="star-card">
+                    <div class="star-photo" style="padding: 0; border: none; overflow: hidden;">
+                       <img src="chyskhaan.jpg" alt="Chyskhaan" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
+                    </div>
+                        <div class="star-name">Chyskhaan</div>
+                        <div class="star-ru-name">Чысхаан</div>
+                        <p class="star-desc">The lord of the cold from Yakutia. He lives in one of the coldest places on Earth.</p>
+                    </div>
+                    <div class="star-card">
+                    <div class="star-photo" style="padding: 0; border: none; overflow: hidden;">
+                     <img src="khaarchaana.jpg" alt="Khaarchaana" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
+                    </div>
+                        <div class="star-name">Khaarchaana</div>
+                        <div class="star-ru-name">Хаарчаана</div>
+                        <p class="star-desc">The granddaughter of Chyskhaan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- СЛАЙД 3 (Фиксация затруднения) -->
+        <div class="page" id="page3">
+            <div class="slide-header">
+                <span class="slide-number">Слайд 3</span>
+                <span class="stage-name">Этап: Фиксация затруднения</span>
+            </div>
+            <h1>Put the dialogue in the correct order</h1>
+            <p>Расставьте реплики в правильном порядке, перетаскивая их мышкой (или пальцем).</p>
+            
+            <div class="draggable-container" id="dialog-container">
+                <div class="drag-item" draggable="true">B: He's very kind and magical.</div>
+                <div class="drag-item" draggable="true">A: Hey, John, who's that old man?</div>
+                <div class="drag-item" draggable="true">B: He's tall. He has got a blue and white coat.</div>
+                <div class="drag-item" draggable="true">A: What is he like?</div>
+                <div class="drag-item" draggable="true">B: The one with the long white beard?</div>
+                <div class="drag-item" draggable="true">A: What does he look like?</div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <button class="btn" onclick="checkDialog()">Проверить ответы</button>
+            </div>
+            <p id="dialog-feedback" style="font-weight: bold; margin-top: 10px;"></p>
+
+            <div class="audio-player-box" id="audioBox" style="display: none; margin-top: 20px;">
+                <h3 style="color: var(--purple); margin-top: 0;">Прослушайте правильный ответ:</h3>
+                <audio controls>
+                    <source src="dialog1.mp3" type="audio/mpeg">
+                    Ваш браузер не поддерживает аудио. Проверьте наличие файла dialog1.mp3.
+                </audio>
+            </div>
+        </div>
+
+        <!-- СЛАЙД 4 (Целеполагание) -->
+        <div class="page" id="page4">
+            <div class="slide-header">
+                <span class="slide-number">Слайд 4</span>
+                <span class="stage-name">Этап: Целеполагание</span>
+            </div>
+            <h1>What should we ask?</h1>
+            <p>Что мы должны спрашивать, чтобы понять, кто есть кто? Нажмите на кнопку, чтобы открыть секрет!</p>
+            
+            <button class="btn btn-purple" style="margin-top: 20px;" onclick="revealTheme()">Открыть тайну</button>
+
+            <div class="hidden-text" id="themeReveal" style="text-align: left;">
+                <span style="color: var(--purple); font-size: 20px;">Тема урока:</span><br> «Внешность и характер»<br><br>
+                <span style="color: var(--purple); font-size: 20px;">Цель урока:</span><br> «Научиться различать вопросы <i>look like</i> и <i>be like</i> и описывать звезд»
+            </div>
+        </div>
+
+        <!-- СЛАЙД 5 (Фонетика) -->
+        <div class="page" id="page5">
+            <div class="slide-header">
+                <span class="slide-number">Слайд 5</span>
                 <span class="stage-name">Этап: Фонетическая зарядка</span>
             </div>
             <h1>Pronunciation /w/ and /ʃ/</h1>
@@ -413,117 +541,7 @@
             </div>
         </div>
 
-        <!-- СЛАЙД 3 -->
-        <div class="page" id="page3">
-            <div class="slide-header">
-                <span class="slide-number">Слайд 3</span>
-                <span class="stage-name">Этап: Актуализация знаний</span>
-            </div>
-            <h1>Do you know them?</h1>
-            <p style="font-size: 1.2rem; font-weight: bold;">What do you think, who are they?</p>
-            
-            <!-- Общая фотография звезд -->
-            <div class="img-placeholder" style="height: auto; padding: 0; border: none;">
-                <img src="yakut_stars.jpeg" alt="Yakut Stars" style="width: 100%; border-radius: 15px; display: block;">
-            </div>
-            
-            <button class="btn btn-purple" onclick="toggleAnswer()" style="margin-bottom: 20px;">Показать информацию о звездах</button>
-            
-            <!-- Блок с карточками (появляется по кнопке) -->
-            <div class="hidden-text" id="starAnswer" style="display: none; padding: 0; background: transparent; margin-top: 0;">
-                <div class="stars-grid">
-                    <!-- Карточка 1 -->
-                    <div class="star-card">
-                    <div class="star-photo" style="padding: 0; border: none; overflow: hidden;">
-                       <img src="erkhaan.jpg" alt="Erkhaan" style="width: 100%; height: 100%; object-fit: cover;">
-                    </div>
-                        <div class="star-name">Erkhaan</div>
-                        <div class="star-ru-name">Эрхан Попов</div>
-                        <p class="star-desc">A popular Yakut singer and actor. He has got his own business and clothes brand.</p>
-                    </div>
-                    <!-- Карточка 2 -->
-                    <div class="star-card">
-                    <div class="star-photo" style="padding: 0; border: none; overflow: hidden;">
-                        <img src="aiyyna.jpg" alt="Aiyynka Kozhurova" style="width: 100%; height: 100%; object-fit: cover;">
-                    </div>
-                        <div class="star-name">Aiyynka Kozhurova</div>
-                        <div class="star-ru-name">Айыына Кожурова</div>
-                        <p class="star-desc">One of the most popular child bloggers in Yakutia. She is 11 years old.</p>
-                    </div>
-                    <!-- Карточка 3 -->
-                    <div class="star-card">
-                    <div class="star-photo" style="padding: 0; border: none; overflow: hidden;">
-                      <img src="katya.jpg" alt="Katya Chkrsh" style="width: 100%; height: 100%; object-fit: cover;">
-                     </div>
-                        <div class="star-name">Katya CHKRSH</div>
-                        <div class="star-ru-name">Катя Черкашина</div>
-                        <p class="star-desc">A popular Yakut singer and actress. She can write songs.</p>
-                    </div>
-                    <!-- Карточка 4 -->
-                    <div class="star-card">
-                    <div class="star-photo" style="padding: 0; border: none; overflow: hidden;">
-                       <img src="chyskhaan.jpg" alt="Chyskhaan" style="width: 100%; height: 100%; object-fit: cover;">
-                    </div>
-                        <div class="star-name">Chyskhaan</div>
-                        <div class="star-ru-name">Чысхаан</div>
-                        <p class="star-desc">The lord of the cold from Yakutia. He lives in one of the coldest places on Earth.</p>
-                    </div>
-                    <!-- Карточка 5 -->
-                    <div class="star-card">
-                    <div class="star-photo" style="padding: 0; border: none; overflow: hidden;">
-                     <img src="khaarchaana.jpg" alt="Khaarchaana" style="width: 100%; height: 100%; object-fit: cover;">
-                    </div>
-                        <div class="star-name">Khaarchaana</div>
-                        <div class="star-ru-name">Хаарчаана</div>
-                        <p class="star-desc">The granddaughter of Chyskhaan.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- СЛАЙД 4 -->
-        <div class="page" id="page4">
-            <div class="slide-header">
-                <span class="slide-number">Слайд 4</span>
-                <span class="stage-name">Этап: Фиксация затруднения</span>
-            </div>
-            <h1>Put the dialogue in the correct order</h1>
-            <p>Расставьте реплики в правильном порядке, перетаскивая их мышкой (или пальцем).</p>
-            
-            <div class="draggable-container" id="dialog-container">
-                <div class="drag-item" draggable="true">A: What does he look like?</div>
-                <div class="drag-item" draggable="true">B: The one with the long white beard?</div>
-                <div class="drag-item" draggable="true">A: Hey, John, who's that old man?</div>
-                <div class="drag-item" draggable="true">B: He's very kind and magical.</div>
-                <div class="drag-item" draggable="true">A: What is he like?</div>
-                <div class="drag-item" draggable="true">B: He's tall. He has got a blue and white coat.</div>
-            </div>
-
-            <div style="margin-top: 20px; display: flex; gap: 15px; flex-wrap: wrap;">
-                <button class="btn" onclick="checkDialog()">Проверить</button>
-                <button class="btn btn-purple" onclick="playDialog()" id="playBtn" style="display: none;">🔊 Прослушать диалог</button>
-            </div>
-            <p id="dialog-feedback" style="font-weight: bold; margin-top: 10px;"></p>
-        </div>
-
-        <!-- СЛАЙД 5 -->
-        <div class="page" id="page5">
-            <div class="slide-header">
-                <span class="slide-number">Слайд 5</span>
-                <span class="stage-name">Этап: Целеполагание</span>
-            </div>
-            <h1>What should we ask?</h1>
-            <p>Что мы должны спрашивать, чтобы понять, кто есть кто? Нажмите на кнопку, чтобы открыть секрет!</p>
-            
-            <button class="btn btn-purple" style="margin-top: 20px;" onclick="revealTheme()">Открыть тайну</button>
-
-            <div class="hidden-text" id="themeReveal" style="text-align: left;">
-                <span style="color: var(--purple); font-size: 20px;">Тема урока:</span><br> «Внешность и характер»<br><br>
-                <span style="color: var(--purple); font-size: 20px;">Цель урока:</span><br> «Научиться различать вопросы <i>look like</i> и <i>be like</i> и описывать звезд»
-            </div>
-        </div>
-
-        <!-- СЛАЙД 6 -->
+        <!-- СЛАЙД 6 (Открытие) -->
         <div class="page" id="page6">
             <div class="slide-header">
                 <span class="slide-number">Слайд 6</span>
@@ -559,7 +577,7 @@
             <p id="sort-feedback" style="font-weight: bold; margin-top: 10px;"></p>
         </div>
 
-        <!-- СЛАЙД 7 -->
+        <!-- СЛАЙД 7 (Первичное закрепление - ОБНОВЛЕН) -->
         <div class="page" id="page7">
             <div class="slide-header">
                 <span class="slide-number">Слайд 7</span>
@@ -569,22 +587,28 @@
             <p>Прослушайте два диалога и найдите людей, о которых идет речь, на фотографии.</p>
             
             <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 20px;">
-                <div class="audio-player-box" style="flex: 1;">
+                <!-- Диалог 1 -->
+                <div class="audio-player-box" style="flex: 1; display: flex; flex-direction: column;">
                     <h3>Dialogue 1 (Simon & John)</h3>
                     <p>Кого они обсуждают?</p>
-                    <audio controls>
+                    <audio controls style="margin-bottom: 15px;">
                         <source src="dialog1.mp3" type="audio/mpeg">
                         Ваш браузер не поддерживает аудио. Проверьте наличие файла dialog1.mp3.
                     </audio>
+                    <button class="btn" style="font-size: 14px; padding: 10px 20px; margin-top: auto; align-self: flex-start;" onclick="toggleAnswer7_1()">Показать ответ</button>
+                    <p id="answer7_1" style="display: none; font-weight: bold; color: var(--success); margin-top: 10px; font-size: 1.1rem;">Chyskhaan</p>
                 </div>
                 
-                <div class="audio-player-box" style="flex: 1; border-left-color: var(--pink);">
+                <!-- Диалог 2 -->
+                <div class="audio-player-box" style="flex: 1; border-left-color: var(--pink); display: flex; flex-direction: column;">
                     <h3>Dialogue 2 (Jane & Penny)</h3>
                     <p>Кого они обсуждают?</p>
-                    <audio controls>
+                    <audio controls style="margin-bottom: 15px;">
                         <source src="dialog2.mp3" type="audio/mpeg">
                         Ваш браузер не поддерживает аудио. Проверьте наличие файла dialog2.mp3.
                     </audio>
+                    <button class="btn" style="font-size: 14px; padding: 10px 20px; margin-top: auto; align-self: flex-start;" onclick="toggleAnswer7_2()">Показать ответ</button>
+                    <p id="answer7_2" style="display: none; font-weight: bold; color: var(--success); margin-top: 10px; font-size: 1.1rem;">Katya Cherkashina</p>
                 </div>
             </div>
 
@@ -593,18 +617,46 @@
             </div>
         </div>
 
-        <!-- СЛАЙД 8 -->
+        <!-- СЛАЙД 8 (Самостоятельная) -->
         <div class="page" id="page8">
             <div class="slide-header">
                 <span class="slide-number">Слайд 8</span>
                 <span class="stage-name">Этап: Самостоятельная работа</span>
             </div>
             <h1>Pair Work: Describe a character</h1>
-            <p style="font-size: 1.1rem;">Выберите одного персонажа на фото. Опишите его партнеру (внешность + характер). Партнер должен угадать, кто это.</p>
+            <p style="font-size: 1.1rem;">Выберите одного персонажа из карточек ниже. Опишите его партнеру (внешность + характер). Партнер должен угадать, кто это.</p>
             
-            <!-- ДОБАВЛЕНА ФОТОГРАФИЯ НА СЛАЙД 8 -->
-            <div class="img-placeholder" style="height: auto; padding: 0; border: none;">
-                <img src="yakut_stars.jpeg" alt="Yakut Stars" style="width: 100%; border-radius: 15px; display: block;">
+            <div class="stars-grid">
+                <div class="star-card">
+                <div class="star-photo" style="padding: 0; border: none; overflow: hidden;">
+                   <img src="erkhaan.jpg" alt="Erkhaan" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
+                </div>
+                    <div class="star-name">Erkhaan</div>
+                </div>
+                <div class="star-card">
+                <div class="star-photo" style="padding: 0; border: none; overflow: hidden;">
+                    <img src="aiyyna.jpg" alt="Aiyynka" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
+                </div>
+                    <div class="star-name">Aiyynka</div>
+                </div>
+                <div class="star-card">
+                <div class="star-photo" style="padding: 0; border: none; overflow: hidden;">
+                  <img src="katya.jpg" alt="Katya" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
+                 </div>
+                    <div class="star-name">Katya</div>
+                </div>
+                <div class="star-card">
+                <div class="star-photo" style="padding: 0; border: none; overflow: hidden;">
+                   <img src="chyskhaan.jpg" alt="Chyskhaan" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
+                </div>
+                    <div class="star-name">Chyskhaan</div>
+                </div>
+                <div class="star-card">
+                <div class="star-photo" style="padding: 0; border: none; overflow: hidden;">
+                 <img src="khaarchaana.jpg" alt="Khaarchaana" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
+                </div>
+                    <div class="star-name">Khaarchaana</div>
+                </div>
             </div>
 
             <div style="background: #FFF0F5; padding: 20px; border-radius: 15px; border-left: 5px solid var(--pink); margin: 20px 0;">
@@ -621,7 +673,7 @@
             </ul>
         </div>
 
-        <!-- СЛАЙД 9 -->
+        <!-- СЛАЙД 9 (Включение в систему) -->
         <div class="page" id="page9">
             <div class="slide-header">
                 <span class="slide-number">Слайд 9</span>
@@ -630,6 +682,17 @@
             <h1>Record your dialogue!</h1>
             <p>Отлично! Теперь пришло время записать ваш собственный диалог. Используйте фразы из предыдущих заданий.</p>
             
+            <button class="btn" style="margin-bottom: 15px; background: #e8f5e9; color: #2e7d32; border: 2px solid #2e7d32;" onclick="toggleTemplate()">👁️ Показать/Скрыть шаблон диалога</button>
+            
+            <div class="template-box" id="dialogTemplate">
+                <p><b>A:</b> Who's that [boy / girl / man / woman]?</p>
+                <p><b>B:</b> The one with the [long white beard / black dress / short fair hair]?</p>
+                <p><b>A:</b> Yes. What does he/she look like?</p>
+                <p><b>B:</b> He/She is [tall] and has got [a blue coat].</p>
+                <p><b>A:</b> What is he/she like?</p>
+                <p><b>B:</b> He/She is very [kind and friendly].</p>
+            </div>
+
             <div class="recording-studio">
                 <h3>🎙️ Voice Studio</h3>
                 <p>Нажмите кнопку «Записать», разыграйте диалог, а затем нажмите «Стоп», чтобы прослушать себя.</p>
@@ -645,7 +708,7 @@
             </div>
         </div>
 
-        <!-- СЛАЙД 10 -->
+        <!-- СЛАЙД 10 (Рефлексия) -->
         <div class="page" id="page10">
             <div class="slide-header">
                 <span class="slide-number">Слайд 10</span>
@@ -703,7 +766,7 @@
             document.querySelector('.main-container').scrollTop = 0;
         }
 
-        // --- 2. ИИ Озвучка для слайдов 2 и 4 ---
+        // --- 2. ИИ Озвучка (для слайда 5) ---
         function speak(text) {
             window.speechSynthesis.cancel(); 
             const utterance = new SpeechSynthesisUtterance(text);
@@ -712,13 +775,13 @@
             window.speechSynthesis.speak(utterance);
         }
 
-        // --- 3. Слайд 3 (Показать ответ) ---
+        // --- 3. Слайд 2 (Показать ответ) ---
         function toggleAnswer() {
             const ans = document.getElementById('starAnswer');
             ans.style.display = ans.style.display === 'block' ? 'none' : 'block';
         }
 
-        // --- 4. Слайд 4 (Сортировка диалога) ---
+        // --- 4. Слайд 3 (Сортировка диалога) ---
         const draggables = document.querySelectorAll('.drag-item');
         const container = document.getElementById('dialog-container');
         
@@ -773,23 +836,20 @@
             }
 
             const fb = document.getElementById('dialog-feedback');
+            const audioBox = document.getElementById('audioBox');
+
             if (isCorrect) {
                 fb.textContent = "Молодец! Диалог собран верно. Теперь прослушайте его.";
                 fb.style.color = "var(--success)";
-                document.getElementById('playBtn').style.display = "inline-block";
+                audioBox.style.display = "block"; 
             } else {
                 fb.textContent = "Пока не совсем верно. Попробуйте еще раз!";
                 fb.style.color = "red";
-                document.getElementById('playBtn').style.display = "none";
+                audioBox.style.display = "none";
             }
         }
 
-        function playDialog() {
-            const text = "A: Hey, John, who's that old man? B: The one with the long white beard? A: What does he look like? B: He's tall. He has got a blue and white coat. A: What is he like? B: He's very kind and magical.";
-            speak(text);
-        }
-
-        // --- 5. Слайд 5 (Скрытая тема) ---
+        // --- 5. Слайд 4 (Скрытая тема) ---
         function revealTheme() {
             document.getElementById('themeReveal').style.display = 'block';
         }
@@ -851,7 +911,28 @@
             }
         }
 
-        // --- 7. Слайд 9 (Запись голоса) ---
+        // --- 7. Слайд 7 (Показать ответы на аудирование) ---
+        function toggleAnswer7_1() {
+            const ans = document.getElementById('answer7_1');
+            ans.style.display = ans.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function toggleAnswer7_2() {
+            const ans = document.getElementById('answer7_2');
+            ans.style.display = ans.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // --- 8. Слайд 9 (Шаблон диалога) ---
+        function toggleTemplate() {
+            const template = document.getElementById('dialogTemplate');
+            if (template.style.display === 'block') {
+                template.style.display = 'none';
+            } else {
+                template.style.display = 'block';
+            }
+        }
+
+        // --- 9. Слайд 9 (Запись голоса) ---
         let mediaRecorder;
         let audioChunks = [];
         const recordBtn = document.getElementById('recordBtn');
